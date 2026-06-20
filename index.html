@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduCrafter · educational services</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background: #f9fbfd;
+      color: #1e2b3a;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header */
+    header {
+      background: #0f1a2e;
+      color: white;
+      padding: 20px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo h1 {
+      font-weight: 600;
+      font-size: 2rem;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: #7ab7e6;
+    }
+    .logo small {
+      display: block;
+      font-weight: 300;
+      font-size: 0.9rem;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+    .nav-links a {
+      color: #f0f4fa;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      border-bottom-color: #7ab7e6;
+      color: white;
+    }
+    .nav-links a i {
+      margin-right: 6px;
+    }
+
+    /* sections */
+    section {
+      padding: 40px 0 30px;
+      border-bottom: 1px solid #e5ecf3;
+    }
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #0f1a2e;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title i {
+      color: #2b6c9e;
+      font-size: 1.8rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      margin-top: 12px;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 8px 24px rgba(0,20,40,0.04);
+      border: 1px solid #eef4fa;
+      transition: all 0.2s;
+    }
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,20,40,0.08);
+    }
+    .info-card i {
+      font-size: 2rem;
+      color: #1f6390;
+      margin-bottom: 12px;
+    }
+    .info-card h3 {
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #0b1a2b;
+    }
+    .info-card p, .info-card a {
+      color: #2c4055;
+      text-decoration: none;
+    }
+    .info-card a:hover {
+      color: #1f6390;
+      text-decoration: underline;
+    }
+
+    .about-text {
+      background: white;
+      padding: 28px 30px;
+      border-radius: 24px;
+      border: 1px solid #e5ecf3;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.02);
+      font-size: 1.05rem;
+      max-width: 800px;
+    }
+    .about-text p {
+      margin-bottom: 14px;
+    }
+    .about-text strong {
+      color: #0f1a2e;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px 50px;
+      background: white;
+      padding: 28px 32px;
+      border-radius: 24px;
+      border: 1px solid #e5ecf3;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 1.05rem;
+    }
+    .contact-item i {
+      font-size: 1.6rem;
+      width: 2rem;
+      color: #1f6390;
+    }
+    .contact-item a {
+      color: #1e3b57;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .contact-item a:hover {
+      color: #0a2c44;
+      text-decoration: underline;
+    }
+
+    /* policy & terms */
+    .legal-box {
+      background: white;
+      border-radius: 24px;
+      padding: 28px 32px;
+      border: 1px solid #e5ecf3;
+      margin-bottom: 32px;
+    }
+    .legal-box h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #0f1a2e;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .legal-box h3 i {
+      color: #1f6390;
+    }
+    .legal-box p, .legal-box li {
+      color: #1f3347;
+      margin-bottom: 10px;
+    }
+    .legal-box ul {
+      padding-left: 24px;
+      margin: 12px 0 16px;
+    }
+    .legal-box ul li {
+      margin-bottom: 6px;
+    }
+
+    /* footer */
+    footer {
+      background: #0f1a2e;
+      color: #d3dfeb;
+      padding: 28px 0 20px;
+      margin-top: auto;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-copy {
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+    }
+    .footer-copy i {
+      color: #7ab7e6;
+      margin-right: 6px;
+    }
+    .footer-links a {
+      color: #cbdae9;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    .footer-links a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: start;
+        gap: 12px;
+      }
+      .nav-links {
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .section-title {
+        font-size: 1.6rem;
+      }
+      .contact-details {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .footer-inner {
+        flex-direction: column;
+        align-items: start;
+      }
+      .footer-links a {
+        margin-left: 0;
+        margin-right: 20px;
+      }
+    }
+
+    /* utility */
+    .mt-1 { margin-top: 12px; }
+    .mb-1 { margin-bottom: 12px; }
+    .text-muted { opacity: 0.8; }
+  </style>
+</head>
+<body>
+
+<!-- header -->
+<header>
+  <div class="container header-inner">
+    <div class="logo">
+      <h1><i class="fas fa-graduation-cap" style="color: #7ab7e6; margin-right: 8px;"></i>Edu<span>Crafter</span></h1>
+      <small><i class="fas fa-pencil-alt"></i> crafting knowledge · educational services</small>
+    </div>
+    <div class="nav-links">
+      <a href="#home"><i class="fas fa-home"></i> Home</a>
+      <a href="#about"><i class="fas fa-info-circle"></i> About</a>
+      <a href="#contact"><i class="fas fa-phone-alt"></i> Contact</a>
+      <a href="#privacy"><i class="fas fa-shield-alt"></i> Privacy</a>
+      <a href="#terms"><i class="fas fa-file-contract"></i> Terms</a>
+    </div>
+  </div>
+</header>
+
+<!-- main content -->
+<main class="container">
+
+  <!-- HOME / company intro -->
+  <section id="home">
+    <div class="section-title"><i class="fas fa-building"></i> EduCrafter</div>
+    <div class="card-grid">
+      <div class="info-card">
+        <i class="fas fa-briefcase"></i>
+        <h3>Nature of Business</h3>
+        <p><strong>Educational</strong> · empowering learners through innovative content, tutoring, and skill development.</p>
+      </div>
+      <div class="info-card">
+        <i class="fas fa-map-pin"></i>
+        <h3>Address</h3>
+        <p>351, Faiq Enclave Phase-2, <br>Bareilly 243001, UP, India</p>
+      </div>
+      <div class="info-card">
+        <i class="fas fa-phone-alt"></i>
+        <h3>Contact</h3>
+        <p><a href="tel:+918650788309"><i class="fas fa-mobile-alt"></i> +91 8650788309</a></p>
+        <p><a href="mailto:noorus.saba8@gmail.com"><i class="fas fa-envelope"></i> noorus.saba8@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US -->
+  <section id="about">
+    <div class="section-title"><i class="fas fa-users"></i> About Us</div>
+    <div class="about-text">
+      <p><strong>EduCrafter</strong> is a dedicated educational platform built to bridge the gap between curiosity and mastery. We believe that learning should be engaging, accessible, and crafted to fit every learner's journey.</p>
+      <p>Our team of passionate educators and content creators designs interactive courses, personalized mentoring, and skill-building resources for students, professionals, and lifelong learners. From foundational concepts to advanced expertise, EduCrafter shapes the future of education — one crafted lesson at a time.</p>
+      <p><i class="fas fa-map-marker-alt" style="color: #1f6390;"></i> <strong>Located at</strong> 351, Faiq Enclave Phase-2, Bareilly 243001, UP.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT PAGE (explicit) -->
+  <section id="contact">
+    <div class="section-title"><i class="fas fa-address-card"></i> Contact</div>
+    <div class="contact-details">
+      <div class="contact-item"><i class="fas fa-phone"></i> <a href="tel:+918650788309">+91 8650788309</a></div>
+      <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:noorus.saba8@gmail.com">noorus.saba8@gmail.com</a></div>
+      <div class="contact-item"><i class="fas fa-map-pin"></i> 351, Faiq Enclave Phase-2, Bareilly 243001, UP</div>
+      <div class="contact-item"><i class="fas fa-clock"></i> Mon–Sat · 9:00 AM – 6:00 PM (IST)</div>
+    </div>
+    <p style="margin-top: 18px; color: #2c4055;"><i class="fas fa-paper-plane" style="color: #1f6390;"></i> For general queries, collaborations, or support — reach out anytime.</p>
+  </section>
+
+  <!-- PRIVACY POLICY -->
+  <section id="privacy">
+    <div class="section-title"><i class="fas fa-shield-alt"></i> Privacy Policy</div>
+    <div class="legal-box">
+      <h3><i class="fas fa-lock"></i> EduCrafter Privacy Policy</h3>
+      <p><strong>Last updated:</strong> June 2026</p>
+      <p>EduCrafter ("we", "our", "us") respects your privacy. This policy describes how we collect, use, and protect your personal information when you interact with our educational services.</p>
+      <ul>
+        <li><strong>Information we collect:</strong> name, email address, phone number, and learning preferences when you register or contact us.</li>
+        <li><strong>How we use it:</strong> to provide educational content, personalize learning, send updates, and improve our services.</li>
+        <li><strong>Data security:</strong> we implement reasonable measures to protect your data from unauthorized access.</li>
+        <li><strong>Cookies:</strong> we use minimal cookies to enhance user experience; you may disable them in browser settings.</li>
+        <li><strong>Sharing:</strong> we do not sell or share your personal data with third parties except as required by law.</li>
+        <li><strong>Your rights:</strong> you may request access, correction, or deletion of your data by contacting us.</li>
+      </ul>
+      <p>For any privacy concerns, email us at <a href="mailto:noorus.saba8@gmail.com">noorus.saba8@gmail.com</a> or call +91 8650788309.</p>
+    </div>
+  </section>
+
+  <!-- TERMS AND CONDITIONS -->
+  <section id="terms">
+    <div class="section-title"><i class="fas fa-file-signature"></i> Terms & Conditions</div>
+    <div class="legal-box">
+      <h3><i class="fas fa-gavel"></i> Terms of Use</h3>
+      <p><strong>Effective:</strong> June 2026</p>
+      <p>By using EduCrafter's website and services, you agree to the following terms:</p>
+      <ul>
+        <li><strong>Use of content:</strong> All educational materials, courses, and resources are for personal, non-commercial use. Redistribution or resale is prohibited.</li>
+        <li><strong>User accounts:</strong> You are responsible for maintaining the confidentiality of your account and for all activities under it.</li>
+        <li><strong>Payment & refunds:</strong> For paid services, fees are non-refundable unless otherwise stated. Contact us for any billing issues.</li>
+        <li><strong>Code of conduct:</strong> Respectful interaction with instructors and peers is expected; any harassment or abuse may result in account termination.</li>
+        <li><strong>Intellectual property:</strong> All content, trademarks, and materials are owned by EduCrafter and protected by copyright laws.</li>
+        <li><strong>Limitation of liability:</strong> EduCrafter is not liable for any indirect damages arising from the use of our services.</li>
+        <li><strong>Changes:</strong> We may update these terms; continued use implies acceptance of the revised terms.</li>
+      </ul>
+      <p>For questions about these terms, please contact us at <a href="mailto:noorus.saba8@gmail.com">noorus.saba8@gmail.com</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER with copyright -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-copy">
+      <i class="fas fa-copyright"></i> 2026 EduCrafter. All rights reserved.
+    </div>
+    <div class="footer-links">
+      <a href="#privacy"><i class="fas fa-shield-alt"></i> Privacy</a>
+      <a href="#terms"><i class="fas fa-file-contract"></i> Terms</a>
+      <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+      <a href="#about"><i class="fas fa-info-circle"></i> About</a>
+    </div>
+  </div>
+</footer>
+
+<!-- tiny smooth scroll (optional) -->
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === "#") return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
